@@ -1,0 +1,41 @@
+type Author {
+    id: ID!
+    name: String!
+    books: [Book!]!
+}
+
+type Book {
+    id: ID!
+    title: String!
+    genre: String!
+    author: Author!
+    borrowedBy: [Client!]!
+}
+
+type Client {
+    id: ID!
+    name: String!
+    email: String!
+    borrowedBooks: [Book!]!
+}
+
+type Query {
+    "Tous les livres, ou seulement ceux d'un genre"
+    books(genre: String): [Book!]!
+    authors: [Author!]!
+    clients: [Client!]!
+    bookById(id: ID!): Book
+    authorById(id: ID!): Author
+    clientById(id: ID!): Client
+}
+
+"Une modification refusée renvoie null et une erreur"
+type Mutation {
+    addAuthor(name: String!): Author
+    addBook(title: String!, genre: String!, authorId: ID!): Book
+    addClient(name: String!, email: String!): Client
+    "Erreur si le client a déjà emprunté ce livre"
+    borrowBook(clientId: ID!, bookId: ID!): Client
+    "Erreur si le client n'a pas emprunté ce livre"
+    returnBook(clientId: ID!, bookId: ID!): Client
+}
